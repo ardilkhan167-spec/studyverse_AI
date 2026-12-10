@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyVerse AI</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #10172a;
+  color: white;
+  text-align: center;
+}
+header { padding: 25px; background: #202d4a; }
+h1 { color: #8b9cff; }
+main { padding: 25px; }
+textarea {
+  width: 90%;
+  height: 120px;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 16px;
+}
+button {
+  padding: 14px 30px;
+  margin: 15px;
+  background: #687cff;
+  color: white;
+  border: 0;
+  border-radius: 10px;
+  font-size: 17px;
+}
+#answer {
+  background: #202d4a;
+  padding: 18px;
+  border-radius: 12px;
+  margin: 15px;
+  white-space: pre-wrap;
+}
+</style>
+</head>
+<body>
+<header>
+<h1>StudyVerse AI 🚀</h1>
+<p>Your Personal AI Study Assistant</p>
+</header>
+<main>
+<h2>Ask Anything!</h2>
+<textarea id="question" placeholder="Type your study question..."></textarea>
+<br>
+<button onclick="askAI()">Ask AI</button>
+<div id="answer">Your AI answer will appear here.</div>
+</main>
+<script>
+async function askAI() {
+ const q = document.getElementById("question").value.trim();
+ const a = document.getElementById("answer");
+ if (!q) {
+   a.textContent = "Please enter a question.";
+   return;
+ }
+ a.textContent = "Thinking...";
+ try {
+   const response = await fetch("/api/chat", {
+     method: "POST",
+     headers: {"Content-Type":"application/json"},
+     body: JSON.stringify({question:q})
+   });
+   const data = await response.json();
+   if (!response.ok) throw new Error(data.error || "Request failed");
+   a.textContent = data.answer;
+ } catch(e) {
+   a.textContent = "AI backend is not connected yet. We will connect it next!";
+ }
+}
+</script>
+</body>
+</html>
